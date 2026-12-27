@@ -17,6 +17,7 @@
 
 ### Fixed
 
+- `--no-color` also disables Python 3.14+ argparse help colors when the environment forces color.
 - NUL-bearing generic metadata is represented as binary rather than flooding the screen with escaped null characters.
 - Signed and malformed quarantine numeric fields no longer produce approval labels; rejected values retain their original bytes under the content budget.
 - Quarantine EA timestamps now use Unix seconds directly and display UTC.

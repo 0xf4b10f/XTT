@@ -1439,11 +1439,15 @@ def positive_finite_float(value):
     return parsed
 
 
-def build_parser():
+def build_parser(no_color=False):
     parser = argparse.ArgumentParser(
         description="XTT: Extended Attribute Triage Tool.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
+    # argparse gained its own help colors in Python 3.14. Keep the CLI's
+    # explicit color policy effective even when the environment forces color.
+    if no_color or "NO_COLOR" in os.environ:
+        parser.color = False
     parser.add_argument("--version", action="version", version="XTT {}".format(VERSION))
     target_group = parser.add_mutually_exclusive_group(required=True)
     target_group.add_argument("-d", "--directory", help="Recursive scan of a directory.")
@@ -1526,10 +1530,11 @@ def main(argv=None):
     # Parse presentation flags separately so help/version/errors get the same
     # banner policy, including argparse's accepted option abbreviations.
     presentation_parser = argparse.ArgumentParser(add_help=False)
+    presentation_parser.color = False
     presentation_parser.add_argument("--no-color", action="store_true")
     presentation, _ = presentation_parser.parse_known_args(raw_args)
     print_banner(no_color=presentation.no_color)
-    parser = build_parser()
+    parser = build_parser(no_color=presentation.no_color)
     args = parser.parse_args(raw_args)
     try:
         _validate_runtime()

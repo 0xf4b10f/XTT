@@ -277,7 +277,7 @@ class PresentationTests(Fixture):
     def test_help_and_version_banner_respect_no_color(self):
         for flag in ("--help", "--version"):
             out, err = self.TtyBuffer(), self.TtyBuffer()
-            with self.subTest(flag=flag), contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            with self.subTest(flag=flag), mock.patch.dict(os.environ, {"FORCE_COLOR": "1"}), contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
                 with self.assertRaises(SystemExit) as raised:
                     xtt.main(["--no-col", flag])
                 self.assertEqual(raised.exception.code, 0)

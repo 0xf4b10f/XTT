@@ -38,7 +38,7 @@ Release preparation, last rerun on 2026-12-27, produced these local results:
 
 Python 3.11 syntax compatibility and local Markdown links were also checked. The CI workflow is configuration, not evidence of a completed remote run.
 
-GitHub Actions is configured for current patch releases of Python 3.11, 3.12, 3.13, 3.14, and 3.15 on `ubuntu-latest` and `macos-latest`. Linux and the other interpreter branches were not executed in the local environment.
+GitHub Actions covers Python 3.11 through 3.15 on `ubuntu-latest` and 3.13 through 3.15 on `macos-latest`. The macOS 3.11/3.12 installers selected by setup-python are below XTT's security patch minimums, so those two combinations are excluded. Their runtime security checks remain enforced. Linux and the other interpreter branches were not executed in the local environment.
 
 ## Limits of validation
 
