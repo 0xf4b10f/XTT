@@ -1,4 +1,14 @@
 __pycache__/
-*.pyc
+*.py[cod]
 .DS_Store
-report.csv
+.venv/
+venv/
+env/
+dist/
+*.csv
+*.manifest.json
+*.zip
+*.sha256
+.coverage
+.pytest_cache/
+.ruff_cache/
